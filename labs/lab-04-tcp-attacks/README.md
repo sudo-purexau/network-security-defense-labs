@@ -1,7 +1,7 @@
 # Lab 04 — TCP Attacks
 
 **Course:** Network Security and Defense
-**Goal:** Attack the TCP stack where it is weakest — the three-way handshake and mid-session trust. Execute a TCP SYN flood, a TCP RESET attack, and (extra credit) session hijacking that escalates to a reverse shell — then examine the kernel countermeasures that stop them.
+**Goal:** Attack the TCP stack where it is weakest — the three-way handshake and mid-session trust. Execute a TCP SYN flood, a TCP RESET attack, and session hijacking that escalates to a reverse shell — then examine the kernel countermeasures that stop them.
 
 This write-up documents the commands run and results captured in the screenshots under `assets/`. The environment is based on the [SEED Labs](https://seedsecuritylabs.org/Labs_20.04/Networking/TCP_Attacks/) TCP attacks lab, with scripts from the [SEED book code](https://github.com/kevin-w-du/BookCode).
 
@@ -11,7 +11,7 @@ This write-up documents the commands run and results captured in the screenshots
 2. Execute a TCP SYN flood with random spoofed sources and observe the victim's half-open connection queue.
 3. Test TCP SYN cookies as a countermeasure.
 4. Run a TCP RESET attack against a live telnet session.
-5. (Extra credit) Hijack a telnet session and inject commands — then turn the hijack into a reverse shell.
+5. Hijack a telnet session and inject commands — then turn the hijack into a reverse shell.
 
 ## Environment
 
@@ -196,7 +196,7 @@ In this run, the session stayed connected — the client was not disconnected by
 
 **Countermeasure for TCP RESET attacks:** the same randomness that makes attacks hard — an unpredictable initial sequence number (and modern TCP's stricter RST validation, which ignores resets outside the receive window) makes blind injection far less reliable. The lesson cuts both ways: a weak sequence number implementation is what makes this attack work at all.
 
-## Exercise IV — TCP Session Hijacking (extra credit)
+## Exercise IV — TCP Session Hijacking
 
 A telnet session was opened in the reverse direction — client 10.9.0.5 connecting to server 10.9.0.6:
 
@@ -243,7 +243,7 @@ The injected payload `\n/bin/ls\n` executes on the hijacked session — visible 
 
 **Countermeasure:** session hijacking works because telnet traffic is cleartext and TCP sequence numbers are guessable — encryption (SSH/TLS) blinds the attacker to both the session contents and the sequence state.
 
-## Exercise V — Reverse Shell via Session Hijacking (extra credit)
+## Exercise V — Reverse Shell via Session Hijacking
 
 The hijacking technique was extended: instead of injecting `/bin/ls`, the injected command makes the victim connect back to a netcat listener on the attacker, turning the hijacked session into an interactive shell. A listener was opened on the attacker:
 
