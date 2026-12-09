@@ -2,7 +2,7 @@
 
 Hands-on lab work from a graduate **Network Security and Defense** course (Pace University). Each lab lives in its own folder under [`labs/`](./labs) with a full write-up: objectives, environment, step-by-step commands, observed results, and evidence screenshots.
 
-All exercises were performed in virtual machines set up for coursework. Labs 01–05 are included so far.
+All exercises were performed in virtual machines set up for coursework. Labs 01–06 are included so far.
 
 ## Labs
 
@@ -13,6 +13,7 @@ All exercises were performed in virtual machines set up for coursework. Labs 01�
 | 3 | [Packet Sniffing and Spoofing](./labs/lab-03-packet-sniffing-and-spoofing) | Wireshark, Scapy, ICMP/UDP spoofing | Done |
 | 4 | [TCP Attacks](./labs/lab-04-tcp-attacks) | SYN flooding, TCP resets, session hijacking | Done |
 | 5 | [Firewalls and iptables](./labs/lab-05-firewalls-iptables) | iptables, stateless and stateful filtering, conntrack | Done |
+| 6 | [Virtual Private Networks](./labs/lab-06-virtual-private-networks) | TUN interfaces, VPN client and server, tunnel routing | Done |
 
 ## Environment
 
@@ -30,6 +31,7 @@ All exercises were performed in virtual machines set up for coursework. Labs 01�
 - Packet crafting, sniffing, and spoofing with Scapy (Python)
 - TCP attacks and defenses (SYN floods, resets, session hijacking, kernel tuning with sysctl)
 - Linux firewalls with iptables (filter table, INPUT and FORWARD, stateful matching with conntrack)
+- VPN tunnels with TUN interfaces (routing and encapsulation between lab subnets)
 - Network interface inspection and IP addressing (`ifconfig`)
 - Documenting technical work with reproducible commands and evidence
 
@@ -52,6 +54,9 @@ network-security-defense-labs/
         ├── README.md                  # Full lab write-up
         └── assets/                    # Evidence screenshots
     └── lab-05-firewalls-iptables/
+        ├── README.md                  # Full lab write-up
+        └── assets/                    # Evidence screenshots
+    └── lab-06-virtual-private-networks/
         ├── README.md                  # Full lab write-up
         └── assets/                    # Evidence screenshots
 ```
